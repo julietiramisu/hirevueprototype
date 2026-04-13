@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireVue AI Interview Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/hirevuelogo.jpeg" alt="HireVue Logo">
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Interview</a>
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN INTERVIEW SECTION -->
+    <section class="interview-section">
+        <div class="interview-container">
+            <!-- LEFT SIDE: QUESTIONS -->
+            <div class="questions-panel">
+                <div class="question-counter">
+                    <span class="question-number" id="currentQuestion">1</span>
+                    <span class="question-total"> of 6</span>
+                </div>
+                <div class="question-box">
+                    <h2 id="questionText">Tell us about a time when you had to work through a challenging problem with a team member.</h2>
+                </div>
+                <button class="btn btn-primary" id="nextBtn">Next Question</button>
+            </div>
+
+            <!-- RIGHT SIDE: CAMERA & RECORDING -->
+            <div class="camera-panel">
+                <div class="camera-header">
+                    <div class="recording-indicator" id="recordingIndicator"></div>
+                    <h3>Camera Feed</h3>
+                    <div class="timer-bar-container">
+                        <div class="timer-bar" id="timerBar"></div>
+                    </div>
+                </div>
+                <div class="camera-placeholder"></div>
+                <button class="btn btn-recorder" id="recordBtn">
+                    <span class="record-icon">●</span> Start Recording
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVALUATION DASHBOARD SECTION -->
+    <section class="evaluation-section">
+        <div class="evaluation-container">
+            <!-- LEFT SIDEBAR: PROFILE CARD -->
+            <aside class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-avatar"></div>
+                    <h3 class="profile-name" id="candidateName">Alex Johnson</h3>
+                    <p class="profile-title">Senior Software Engineer</p>
+
+                    <div class="profile-summary">
+                        <h4>Summary</h4>
+                        <p>Experienced full-stack developer with a track record of building scalable systems and leading teams.</p>
+                    </div>
+
+                    <div class="strengths">
+                        <h4>Top Strengths</h4>
+                        <ul>
+                            <li><span class="strength-icon">✓</span> Problem Solving</li>
+                            <li><span class="strength-icon">✓</span> Communication</li>
+                            <li><span class="strength-icon">✓</span> Leadership</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN EVALUATION CONTENT -->
+            <main class="evaluation-main">
+                <!-- TOP LARGE BARS -->
+                <div class="evaluation-group primary-group">
+                    <div class="evaluation-item">
+                        <div class="eval-header">
+                            <label for="overallSlider">Overall Performance</label>
+                            <span class="eval-score" id="overallScore">50</span>
+                        </div>
+                        <input type="range" id="overallSlider" class="slider" min="0" max="100" value="50">
+                        <div class="eval-result" id="overallResult">Medium</div>
+                    </div>
+
+                    <div class="evaluation-item">
+                        <div class="eval-header">
+                            <label for="stabilitySlider">Career Stability</label>
+                            <span class="eval-score" id="stabilityScore">50</span>
+                        </div>
+                        <input type="range" id="stabilitySlider" class="slider" min="0" max="100" value="50">
+                        <div class="eval-result" id="stabilityResult">Medium</div>
+                    </div>
+                </div>
+
+                <!-- DIVIDER -->
+                <hr class="eval-divider">
+
+                <!-- RIGHT SIDE: SMALLER BARS -->
+                <div class="evaluation-group secondary-group">
+                    <h3 class="group-title">Competency Assessment</h3>
+
+                    <div class="secondary-items">
+                        <div class="evaluation-item small">
+                            <div class="eval-header">
+                                <label for="problemSlider">Solves Problems</label>
+                                <span class="eval-score" id="problemScore">50</span>
+                            </div>
+                            <input type="range" id="problemSlider" class="slider small-slider" min="0" max="100" value="50">
+                        </div>
+
+                        <div class="evaluation-item small">
+                            <div class="eval-header">
+                                <label for="resultsSlider">Drives for Results</label>
+                                <span class="eval-score" id="resultsScore">50</span>
+                            </div>
+                            <input type="range" id="resultsSlider" class="slider small-slider" min="0" max="100" value="50">
+                        </div>
+
+                        <div class="evaluation-item small">
+                            <div class="eval-header">
+                                <label for="serviceSlider">Exceptional Service</label>
+                                <span class="eval-score" id="serviceScore">50</span>
+                            </div>
+                            <input type="range" id="serviceSlider" class="slider small-slider" min="0" max="100" value="50">
+                        </div>
+
+                        <div class="evaluation-item small">
+                            <div class="eval-header">
+                                <label for="collaborationSlider">Works Well with Others</label>
+                                <span class="eval-score" id="collaborationScore">50</span>
+                            </div>
+                            <input type="range" id="collaborationSlider" class="slider small-slider" min="0" max="100" value="50">
+                        </div>
+
+                        <div class="evaluation-item small">
+                            <div class="eval-header">
+                                <label for="complianceSlider">Follows Procedures</label>
+                                <span class="eval-score" id="complianceScore">50</span>
+                            </div>
+                            <input type="range" id="complianceSlider" class="slider small-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PREDICTED PERFORMANCE -->
+                <div class="predicted-performance">
+                    <h3>Predicted Performance</h3>
+                    <div class="performance-indicator" id="performanceIndicator">
+                        <span class="performance-badge performance-medium" id="performanceBadge">Medium</span>
+                        <p id="performanceText">Average Score: <strong id="avgScore">50</strong>/100</p>
+                    </div>
+                </div>
+
+                <!-- TRANSPARENCY SECTION -->
+                <div class="transparency-section">
+                    <h3>How You Are Evaluated</h3>
+                    <div class="transparency-content">
+                        <p><strong>Our AI evaluation is designed to be fair and transparent.</strong></p>
+                        <ul>
+                            <li>✓ We focus on <strong>content quality</strong> — what you say and how you articulate</li>
+                            <li>✓ We evaluate <strong>clarity of expression</strong> — your ability to communicate ideas</li>
+                            <li>✓ We assess <strong>relevance</strong> — how well your answers address the questions</li>
+                        </ul>
+                        <p class="transparency-note"><strong>We do NOT evaluate:</strong> Eye contact, accent, facial expressions, or appearance. Our assessment is purely on substance and communication.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
